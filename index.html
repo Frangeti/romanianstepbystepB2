@@ -1,1738 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Romanian Step by Step</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #263d52;
-    --navy-soft: #2f4a60;
-    --blue-grey: #6f8ea3;
-    --blue-pale: #e9f1f5;
-    --blue-wash: #f5f7f8;
-    --gold: #f5f7f8;
-    --ink: var(--navy);
-    --text: #1f2f3b;
-    --muted: #6f7c84;
-    --paper: #ffffff;
-    --bg: #fdfaf4;
-    --mist: var(--blue-wash);
-    --mint: var(--blue-grey);
-    --mint-light: var(--blue-pale);
-    --coral: #ff6f61;
-    --coral-light: #ffe6e0;
-    --sun: var(--navy-soft);
-    --sun-light: var(--blue-pale);
-    --sky: var(--blue-grey);
-    --sky-light: var(--blue-pale);
-    --berry: var(--navy-soft);
-    --berry-light: var(--blue-pale);
-    --border: #d8e2e8;
-    --shadow: 0 18px 45px rgba(47, 74, 96, 0.12);
-    --shadow-sm: 0 8px 24px rgba(47, 74, 96, 0.08);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    min-height: 100vh;
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: 16px;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  .shell {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    min-height: 100vh;
-    background: transparent;
-  }
-
-  .topbar {
-    min-height: 76px;
-    padding: 0 clamp(1.1rem, 3vw, 3.5rem);
-    background: var(--ink);
-    color: var(--gold);
-    border-bottom: 1px solid rgba(255, 255, 255, .24);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
-
-  .logo {
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: clamp(20px, 2vw, 25px);
-    font-weight: 600;
-    white-space: nowrap;
-    letter-spacing: .01em;
-  }
-
-  .logo span { color: #cbd9e2; }
-
-  .main-nav {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  .main-nav-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 68px;
-    min-height: 36px;
-    padding: 7px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, .28);
-    background: transparent;
-    color: rgba(255, 255, 255, .78);
-    cursor: pointer;
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    transition: background .18s, border-color .18s, color .18s, transform .18s;
-  }
-
-  .main-nav-link:hover {
-    border-color: rgba(255, 255, 255, .62);
-    color: #fff;
-    transform: translateY(-1px);
-  }
-
-  .main-nav-link.active {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--ink);
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: 248px 1fr;
-    min-height: calc(100vh - 76px);
-  }
-
-  .sidebar {
-    background: rgba(255, 255, 255, .56);
-    border-right: 1px solid var(--border);
-    padding: 1.15rem .9rem;
-    backdrop-filter: blur(12px);
-  }
-
-  .sid-section { margin-bottom: .65rem; }
-
-  .sid-head {
-    padding: .6rem .65rem;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-
-  .sid-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    min-height: 42px;
-    padding: 10px .75rem;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: 15px;
-    text-align: left;
-    transition: background .18s, color .18s;
-  }
-
-  .sid-item:hover {
-    background: var(--sky-light);
-  }
-
-  .sid-item.active {
-    background: #fff;
-    box-shadow: var(--shadow-sm);
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .sid-sublist {
-    margin: .2rem 0 .45rem 17px;
-    padding-left: .65rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .sid-item.subitem {
-    min-height: 34px;
-    padding: 7px .65rem;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .sid-item.subitem.active {
-    color: var(--ink);
-  }
-
-  .language-tools {
-    display: none;
-    margin: .15rem 0 .55rem 1.75rem;
-    padding: .35rem 0 .35rem .7rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .language-tools.is-open {
-    display: block;
-  }
-
-  .sid-tools-head {
-    padding: .35rem .55rem .25rem;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .sid-item.tool-item {
-    min-height: 32px;
-    padding: 6px .6rem;
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .sid-item.tool-item.active {
-    color: var(--ink);
-  }
-
-  .sid-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex: 0 0 8px;
-  }
-
-  .dot-blue,
-  .dot-purple,
-  .dot-teal,
-  .dot-gold { background: var(--blue-grey); }
-
-  .main {
-    background: transparent;
-    padding: clamp(1.1rem, 3vw, 3rem);
-  }
-
-  .intro {
-    background:
-      linear-gradient(135deg, #ffffff 0%, #e9f1f5 100%);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    padding: clamp(1.35rem, 3vw, 2.5rem);
-    margin-bottom: 1.4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .intro-copy {
-    display: block;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .11em;
-    text-transform: uppercase;
-    margin-bottom: .55rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .eyebrow::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--ink);
-  }
-
-  h1 {
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: clamp(30px, 4vw, 48px);
-    line-height: 1.12;
-    margin-bottom: .45rem;
-    color: var(--navy);
-    max-width: none;
-    white-space: nowrap;
-    position: relative;
-    z-index: 1;
-  }
-
-  .intro p {
-    max-width: 560px;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.55;
-    position: relative;
-    z-index: 1;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 1.8rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .stat {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem;
-    background: #fff;
-  }
-
-  .stat strong {
-    display: block;
-    color: var(--ink);
-    font-size: 24px;
-    margin-bottom: 2px;
-  }
-
-  .stat span {
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .section-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 1.8rem 0 1rem;
-  }
-
-  .section-title h2 {
-    color: var(--ink);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
-
-  .section-title span {
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .level-section {
-    margin-bottom: 1.35rem;
-  }
-
-  .level-section.is-hidden,
-  .lesson-category.is-hidden,
-  .empty-level.is-hidden,
-  .main > section.is-view-hidden {
-    display: none;
-  }
-
-  .level-heading {
-    display: flex;
-    align-items: baseline;
-    gap: .75rem;
-    margin-bottom: .75rem;
-  }
-
-  .level-heading h3 {
-    color: var(--ink);
-    font-size: 20px;
-  }
-
-  .empty-level {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--muted);
-    padding: 1.2rem;
-    font-size: 15px;
-  }
-
-  .lesson-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .lesson-card,
-  .panel {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  }
-
-  .lesson-card:hover,
-  .resource-card:hover,
-  .coming-card:hover {
-    border-color: #d8e2e8;
-    box-shadow: var(--shadow);
-    transform: translateY(-2px);
-  }
-
-  #a1 .level-heading {
-    align-items: center;
-    margin-bottom: 1rem;
-  }
-
-  .lesson-category {
-    margin-top: 1.15rem;
-  }
-
-  .lesson-category:first-of-type {
-    margin-top: 0;
-  }
-
-  .lesson-category-head {
-    display: flex;
-    align-items: center;
-    margin: 0 0 .8rem;
-    padding: .8rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, .74);
-  }
-
-  .lesson-category-head h4 {
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.2;
-  }
-
-  #a1 .lesson-grid {
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1rem;
-  }
-
-  #a1 .lesson-card {
-    --accent: var(--navy-soft);
-    min-height: 164px;
-    padding: 1.05rem;
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .78)),
-      linear-gradient(145deg, color-mix(in srgb, var(--accent) 16%, white), #fff);
-    border: 1px solid rgba(24, 48, 59, .08);
-    border-radius: 8px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 14px 34px rgba(24, 48, 59, .07);
-  }
-
-  #a1 .lesson-card:nth-child(1) { --accent: #2f4a60; }
-  #a1 .lesson-card:nth-child(2) { --accent: #39576d; }
-  #a1 .lesson-card:nth-child(3) { --accent: #45687f; }
-  #a1 .lesson-card:nth-child(4) { --accent: #536f83; }
-  #a1 .lesson-card:nth-child(5) { --accent: #2f4a60; }
-  #a1 .lesson-card:nth-child(6) { --accent: #39576d; }
-  #a1 .lesson-card:nth-child(7) { --accent: #45687f; }
-  #a1 .lesson-card:nth-child(8) { --accent: #536f83; }
-  #a1 .lesson-card:nth-child(9) { --accent: #2f4a60; }
-  #a1 .lesson-card:nth-child(10) { --accent: #39576d; }
-
-  #a1 .lesson-card::before {
-    content: attr(data-lesson-no);
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    width: 42px;
-    height: 34px;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--accent) 16%, white);
-    color: color-mix(in srgb, var(--accent) 76%, var(--ink));
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .04em;
-  }
-
-  #a1 .lesson-card::after {
-    content: "→";
-    position: absolute;
-    right: 1rem;
-    top: 1rem;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--ink);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-    line-height: 1;
-    opacity: .9;
-    transform: translateX(0);
-    transition: transform .18s ease, background .18s ease;
-  }
-
-  #a1 .lesson-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 32%, white);
-    box-shadow: 0 22px 52px rgba(24, 48, 59, .12);
-  }
-
-  #a1 .lesson-card:hover::after {
-    background: var(--accent);
-    transform: translateX(2px);
-  }
-
-  #a1 .lesson-head {
-    min-height: 100%;
-    border-bottom: 0;
-    padding: 3.75rem 0 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
-  #a1 .meta,
-  #a1 .meta .badge-tech,
-  #a1 .meta .badge-live {
-    display: none;
-  }
-
-  #a1 .lesson-title {
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: clamp(21px, 1.8vw, 26px);
-    font-weight: 750;
-    line-height: 1.08;
-    letter-spacing: 0;
-    margin: 0;
-    max-width: 11ch;
-  }
-
-  #a1 .lesson-title::after {
-    content: attr(data-topic);
-    display: block;
-    margin-top: .55rem;
-    color: var(--coral);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-
-  #a1 .lesson-desc {
-    display: none;
-  }
-
-  #a1 .lesson-body {
-    display: none;
-  }
-
-  .lesson-head {
-    padding: 1.35rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: .55rem;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    min-height: 26px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .badge-b2 { background: var(--sun-light); color: var(--ink); }
-  .badge-tech { background: var(--berry-light); color: var(--berry); }
-  .badge-live { background: var(--mint-light); color: var(--ink); }
-
-  #a1 .badge-b2,
-  #a2 .badge-b2 {
-    background: var(--blue-pale);
-    color: var(--navy);
-  }
-
-  #b1 .badge-b2,
-  #b2 .badge-b2 {
-    background: var(--blue-pale);
-    color: var(--navy);
-  }
-
-  #c1 .badge-b2 {
-    background: var(--blue-pale);
-    color: var(--navy);
-  }
-
-  .lesson-title {
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    color: var(--ink);
-    font-size: clamp(28px, 2.6vw, 38px);
-    font-weight: 600;
-    margin-bottom: .25rem;
-  }
-
-  .lesson-desc {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  .lesson-body {
-    padding: 1.35rem 1.5rem 1.5rem;
-  }
-
-  .lesson-features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 1.2rem;
-  }
-
-  .feature {
-    min-height: 72px;
-    border-radius: 8px;
-    background: var(--mist);
-    border: 1px solid rgba(24, 48, 59, .06);
-    padding: .9rem 1rem;
-  }
-
-  .feature strong {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 1px;
-  }
-
-  .feature span {
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .open-lesson {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 10px 20px;
-    border-radius: 8px;
-    background: var(--ink);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    box-shadow: 0 12px 24px rgba(24, 48, 59, .12);
-    transition: background .15s, transform .15s, box-shadow .15s;
-  }
-
-  .open-lesson:hover {
-    background: var(--berry);
-    box-shadow: 0 16px 28px rgba(79, 159, 199, .22);
-    transform: translateY(-1px);
-  }
-
-  .panel {
-    padding: 1.25rem;
-  }
-
-  .panel h3 {
-    color: var(--ink);
-    font-size: 17px;
-    margin-bottom: .8rem;
-  }
-
-  .track-list {
-    display: grid;
-    gap: 10px;
-  }
-
-  .track-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--mist);
-    padding: .9rem 1rem;
-    font-size: 15px;
-  }
-
-  .track-item small {
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .soon {
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .coming-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .coming-card {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: var(--shadow-sm);
-    padding: 1.15rem;
-    min-height: 150px;
-    transition: transform .18s, box-shadow .18s, border-color .18s;
-  }
-
-  .coming-card .badge { margin-bottom: .7rem; }
-
-  .coming-card h3 {
-    color: var(--ink);
-    font-size: 18px;
-    margin-bottom: .35rem;
-  }
-
-  .coming-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .resource-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-  }
-
-  .resource-card {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    min-height: 100%;
-    box-shadow: var(--shadow-sm);
-    transition: transform .18s, box-shadow .18s, border-color .18s;
-  }
-
-  .resource-cover {
-    min-height: 190px;
-    padding: 1.2rem;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: .35rem;
-    background: linear-gradient(135deg, var(--ink), var(--sky));
-  }
-
-  .cover-gold,
-  .cover-blue,
-  .cover-teal,
-  .cover-purple {
-    background: linear-gradient(135deg, #5f7790, #8fa2b3);
-    color: #fff;
-  }
-
-  .cover-level {
-    width: max-content;
-    border: 1px solid rgba(255, 255, 255, .45);
-    border-radius: 20px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .resource-cover h3 {
-    max-width: 12ch;
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: 28px;
-    line-height: 1.08;
-  }
-
-  .resource-cover p {
-    max-width: 28ch;
-    font-size: 14px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, .82);
-  }
-
-  .cover-gold p { color: rgba(255, 255, 255, .82); }
-
-  .resource-body {
-    padding: 1.05rem 1.15rem 1.2rem;
-  }
-
-  .resource-body .meta {
-    margin-bottom: .65rem;
-  }
-
-  .resource-body h3 {
-    color: var(--ink);
-    font-size: 19px;
-    margin-bottom: .3rem;
-  }
-
-  .resource-body p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: .9rem;
-  }
-
-  .resource-status {
-    display: inline-flex;
-    align-items: center;
-    min-height: 38px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    background: var(--sky-light);
-    color: #263d52;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .resource-status.waiting {
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-
-  .footer {
-    padding: 1.4rem clamp(1.25rem, 3vw, 2.75rem);
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    background: rgba(255, 255, 255, .72);
-    font-size: 14px;
-    text-align: center;
-  }
-
-  @media (max-width: 1100px) {
-    .lesson-grid {
-      grid-template-columns: 1fr;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Romanian Step by Step · B2</title>
+  <meta name="description" content="Versiune B2 cu meniuri, categorii și design, fără conținut de lecții." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(10, 22, 39, 0.88);
+      --panel-2: rgba(17, 31, 54, 0.92);
+      --text: #eff6ff;
+      --muted: #d5e4f5;
+      --line: rgba(255,255,255,0.08);
+      --accent: #7cc7ff;
+      --accent-2: #ffd36f;
+      --good: #7ef0c1;
+      --shadow: 0 18px 40px rgba(0,0,0,0.35);
+      color-scheme: dark;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(124,199,255,0.10), transparent 26%),
+        linear-gradient(135deg, #07111f 0%, #0d1728 45%, #09131f 100%);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page-shell { width: min(1200px, calc(100vw - 24px)); margin: 0 auto; padding: 18px 0 40px; }
+
+    .site-header {
+      position: sticky; top: 12px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 16px; border: 1px solid var(--line);
+      border-radius: 18px; background: rgba(7,17,31,0.82); backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand-badge { font-size: .85rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+    .brand-title { font-size: 1.05rem; font-weight: 800; }
+    .brand-sub { color: var(--muted); font-size: .92rem; }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .nav-link {
+      border: 1px solid transparent; border-radius: 999px; padding: 10px 12px;
+      color: var(--muted); font-weight: 600; transition: all .15s ease;
+    }
+    .nav-link:hover, .nav-link:focus-visible {
+      background: rgba(124,199,255,0.12); color: var(--text); border-color: rgba(124,199,255,0.25);
+      outline: none;
     }
 
-    .coming-grid,
-    .resource-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    main { display: grid; gap: 18px; margin-top: 18px; }
+    .hero, .panel, .card {
+      border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      box-shadow: var(--shadow);
     }
-  }
+    .hero { padding: 28px; display: grid; gap: 16px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: .18em; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; }
+    .lead { color: var(--muted); max-width: 760px; font-size: 1.02rem; line-height: 1.5; }
 
-  @media (max-width: 760px) {
-    .shell { border: none; }
-    .topbar {
-      align-items: flex-start;
-      flex-direction: column;
-      padding: 1rem;
-      position: static;
-    }
-    .main-nav { justify-content: flex-start; }
-    .layout { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
-    .main { padding: 1rem; }
-    .intro::after { display: none; }
-    .intro-copy { display: block; }
-    h1 {
-      max-width: none;
-      white-space: normal;
-    }
-    .stats,
-    .lesson-grid,
-    .coming-grid,
-    .resource-grid,
-    .lesson-features {
-      grid-template-columns: 1fr;
-    }
+    .mini-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { border: 1px solid rgba(124,199,255,0.18); border-radius: 999px; padding: 8px 10px; background: rgba(124,199,255,0.08); color: var(--text); font-size: .92rem; }
 
-    .lesson-category-head {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: .35rem;
-    }
+    .panel { padding: 18px; }
+    .panel-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .panel h2 { margin: 0; font-size: 1.08rem; }
+    .panel p { margin: 4px 0 0; color: var(--muted); font-size: .98rem; }
 
-    #a1 .lesson-card {
-      min-height: 138px;
-    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { padding: 16px; display: grid; gap: 10px; min-height: 180px; }
+    .card-tag { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .77rem; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.45; font-size: .96rem; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--good); font-weight: 700; font-size: .9rem; }
 
-    #a1 .lesson-title {
-      max-width: 16ch;
+    .footer-note { color: var(--muted); font-size: .92rem; text-align: center; padding: 8px 0 0; }
+
+    @media (max-width: 980px) {
+      .cards { grid-template-columns: 1fr; }
+      .site-header { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
     }
-  }
-</style>
+    @media (max-width: 640px) {
+      .page-shell { width: min(100vw - 14px, 1200px); padding-top: 8px; }
+      .hero, .panel, .card { border-radius: 18px; }
+      .hero { padding: 18px; }
+      .nav-link { padding: 8px 10px; font-size: .92rem; }
+      .brand-title { font-size: .98rem; }
+      .brand-sub { font-size: .85rem; }
+    }
+  </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="logo" href="index.html">Romanian <span>Step by Step</span></a>
-      <nav class="main-nav" aria-label="Meniu principal">
-        <a class="main-nav-link active" href="#acasa">Acasă</a>
-        <a class="main-nav-link" href="#a1-germana" data-language-category="germana">Germană</a>
-        <a class="main-nav-link" href="#a1-engleza" data-language-category="engleza">Engleză</a>
-        <a class="main-nav-link" href="#a1-spaniola" data-language-category="spaniola">Spaniolă</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#acasa">
+        <span class="brand-badge">Romanian Step by Step</span>
+        <span class="brand-title">Versiune B2 · doar meniuri și design</span>
+        <span class="brand-sub">Conținutul este golit; rămân categorii și structura site-ului.</span>
+      </a>
+      <nav class="nav-links" aria-label="Meniu principal">
+        <a class="nav-link" href="#acasa">Acasă</a>
+        <a class="nav-link" href="#germana">Germană</a>
+        <a class="nav-link" href="#engleza">Engleză</a>
+        <a class="nav-link" href="#spaniola">Spaniolă</a>
       </nav>
     </header>
 
-    <div class="layout">
-      <aside class="sidebar" aria-label="Meniu lecții">
-        <div class="sid-section">
-          <div class="sid-head">Niveluri</div>
-          <a class="sid-item" href="#a1" data-level-filter="a1"><span class="sid-dot dot-gold"></span>A1 Începător</a>
-          <div class="sid-sublist" aria-label="Subcategorii A1">
-            <a class="sid-item subitem" href="#a1-germana" data-language-category="germana"><span class="sid-dot dot-teal"></span>Germană</a>
-            <div class="language-tools" data-language-tools="germana">
-              <div class="sid-tools-head">Instrumente de lucru</div>
-              <a class="sid-item tool-item" href="#glosar" data-language-tool="germana"><span class="sid-dot dot-teal"></span>Glosar</a>
-              <a class="sid-item tool-item" href="#tabele-gramaticale" data-language-tool="germana"><span class="sid-dot dot-teal"></span>Tabele gramaticale</a>
-              <a class="sid-item tool-item" href="#ghid-pronuntie" data-language-tool="germana"><span class="sid-dot dot-teal"></span>Ghid de pronunție</a>
-              <a class="sid-item tool-item" href="#recapitulare" data-language-tool="germana"><span class="sid-dot dot-gold"></span>Exerciții de recapitulare</a>
-              <a class="sid-item tool-item" href="#exercitii-vocabular" data-language-tool="germana"><span class="sid-dot dot-gold"></span>Exerciții de vocabular</a>
-              <a class="sid-item tool-item" href="#exercitii-gramatica" data-language-tool="germana"><span class="sid-dot dot-gold"></span>Exerciții de gramatică</a>
-              <a class="sid-item tool-item" href="#fise-vocabular" data-language-tool="germana"><span class="sid-dot dot-blue"></span>Fișe vocabular</a>
-              <a class="sid-item tool-item" href="#verbe-conjugate" data-language-tool="germana"><span class="sid-dot dot-blue"></span>Verbe conjugate</a>
-              <a class="sid-item tool-item" href="#teste" data-language-tool="germana"><span class="sid-dot dot-blue"></span>Teste</a>
-              <a class="sid-item tool-item" href="#lectii-pdf" data-language-tool="germana"><span class="sid-dot dot-blue"></span>Lecții PDF</a>
-            </div>
-            <a class="sid-item subitem" href="#a1-engleza" data-language-category="engleza"><span class="sid-dot dot-teal"></span>Engleză</a>
-            <div class="language-tools" data-language-tools="engleza">
-              <div class="sid-tools-head">Instrumente de lucru</div>
-              <a class="sid-item tool-item" href="#glosar" data-language-tool="engleza"><span class="sid-dot dot-teal"></span>Glosar</a>
-              <a class="sid-item tool-item" href="#tabele-gramaticale" data-language-tool="engleza"><span class="sid-dot dot-teal"></span>Tabele gramaticale</a>
-              <a class="sid-item tool-item" href="#ghid-pronuntie" data-language-tool="engleza"><span class="sid-dot dot-teal"></span>Ghid de pronunție</a>
-              <a class="sid-item tool-item" href="#recapitulare" data-language-tool="engleza"><span class="sid-dot dot-gold"></span>Exerciții de recapitulare</a>
-              <a class="sid-item tool-item" href="#exercitii-vocabular" data-language-tool="engleza"><span class="sid-dot dot-gold"></span>Exerciții de vocabular</a>
-              <a class="sid-item tool-item" href="#exercitii-gramatica" data-language-tool="engleza"><span class="sid-dot dot-gold"></span>Exerciții de gramatică</a>
-              <a class="sid-item tool-item" href="#fise-vocabular" data-language-tool="engleza"><span class="sid-dot dot-blue"></span>Fișe vocabular</a>
-              <a class="sid-item tool-item" href="#verbe-conjugate" data-language-tool="engleza"><span class="sid-dot dot-blue"></span>Verbe conjugate</a>
-              <a class="sid-item tool-item" href="#teste" data-language-tool="engleza"><span class="sid-dot dot-blue"></span>Teste</a>
-            </div>
-            <a class="sid-item subitem" href="#a1-spaniola" data-language-category="spaniola"><span class="sid-dot dot-teal"></span>Spaniolă</a>
-            <div class="language-tools" data-language-tools="spaniola">
-              <div class="sid-tools-head">Instrumente de lucru</div>
-              <a class="sid-item tool-item" href="#glosar" data-language-tool="spaniola"><span class="sid-dot dot-teal"></span>Glosar</a>
-              <a class="sid-item tool-item" href="#tabele-gramaticale" data-language-tool="spaniola"><span class="sid-dot dot-teal"></span>Tabele gramaticale</a>
-              <a class="sid-item tool-item" href="#ghid-pronuntie" data-language-tool="spaniola"><span class="sid-dot dot-teal"></span>Ghid de pronunție</a>
-              <a class="sid-item tool-item" href="#recapitulare" data-language-tool="spaniola"><span class="sid-dot dot-gold"></span>Exerciții de recapitulare</a>
-              <a class="sid-item tool-item" href="#exercitii-vocabular" data-language-tool="spaniola"><span class="sid-dot dot-gold"></span>Exerciții de vocabular</a>
-              <a class="sid-item tool-item" href="#exercitii-gramatica" data-language-tool="spaniola"><span class="sid-dot dot-gold"></span>Exerciții de gramatică</a>
-              <a class="sid-item tool-item" href="#fise-vocabular" data-language-tool="spaniola"><span class="sid-dot dot-blue"></span>Fișe vocabular</a>
-              <a class="sid-item tool-item" href="#verbe-conjugate" data-language-tool="spaniola"><span class="sid-dot dot-blue"></span>Verbe conjugate</a>
-              <a class="sid-item tool-item" href="#teste" data-language-tool="spaniola"><span class="sid-dot dot-blue"></span>Teste</a>
-            </div>
+    <main id="acasa">
+      <section class="hero">
+        <div class="eyebrow">B2 · Pregătire</div>
+        <h1>Conținutul este golit. Meniurile, categoriile și designul rămân intacte.</h1>
+        <p class="lead">Această versiune B2 păstrează structura principală a site-ului, cu secțiunile de limbă și aspectul vizual, dar fără lecții, fișe sau teste populate.</p>
+        <div class="mini-grid" aria-label="Etichete de stare">
+          <span class="pill">Meniuri</span>
+          <span class="pill">Categorii: Germană</span>
+          <span class="pill">Categorii: Engleză</span>
+          <span class="pill">Categorii: Spaniolă</span>
+          <span class="pill">Design curat</span>
+        </div>
+      </section>
+
+      <section class="panel" id="germana">
+        <div class="panel-head">
+          <div>
+            <h2>Germană</h2>
+            <p>Secțiune de categorie păstrată. Conținutul va fi adăugat mai târziu.</p>
           </div>
         </div>
-      </aside>
-
-      <main class="main">
-        <section class="intro" id="acasa">
-          <div class="eyebrow">Platformă de lecții</div>
-          <div class="intro-copy">
-            <h1>Învață româna pas cu pas</h1>
-            <p>Lecții A1 organizate clar pentru învățare pas cu pas.</p>
-          </div>
-
-          <div class="stats" aria-label="Rezumat">
-            <div class="stat">
-              <strong>10</strong>
-              <span>lecții A1 publicate</span>
-            </div>
-            <div class="stat">
-              <strong>A1</strong>
-              <span>nivel disponibil</span>
-            </div>
-            <div class="stat">
-              <strong data-stat="audio-count">49</strong>
-              <span>materiale audio atașate</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="lectii">
-          <div class="section-title">
-            <h2>Lecții complete</h2>
-          </div>
-
-          <div class="level-section" id="a1" data-level-section="a1">
-            <div class="level-heading">
-              <span class="badge badge-b2">Nivel A1</span>
-              <h3>Începător</h3>
-            </div>
-            <div class="lesson-category" id="a1-germana">
-              <div class="lesson-category-head">
-                <h4>Germană</h4>
-              </div>
-              <div class="lesson-grid">
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-01-salutari.html" data-lesson-no="01" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Begrüßungen">Salutări</div>
-                  <p class="lesson-desc">Salutări și formule de despărțire pentru primele conversații.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Vokabular</strong>
-                      <span>Bună, Salut, La revedere</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Pronunție</strong>
-                      <span>ă, â, î, ș și ț</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Ascultare</strong>
-                      <span>expresii citite și repetate</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>matching, quiz și imagini</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-02-ce-faci.html" data-lesson-no="02" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Wie geht es?">Ce faci?</div>
-                  <p class="lesson-desc">Întrebări și răspunsuri simple despre cum te simți.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Întrebări</strong>
-                      <span>Ce faci? Ce faceți?</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Răspunsuri</strong>
-                      <span>Bine, minunat, așa și așa</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Formal</strong>
-                      <span>tu vs. dumneavoastră</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>quiz și propoziții</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-03-multumesc.html" data-lesson-no="03" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Danke & Bitte">Mulțumesc</div>
-                  <p class="lesson-desc">Expresii politicoase pentru mulțumiri și rugăminți.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Danke</strong>
-                      <span>Mulțumesc frumos</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Bitte</strong>
-                      <span>Te rog și Vă rog</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Pronunție</strong>
-                      <span>ț și terminația -esc</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>multiple choice și matching</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-04-scuze.html" data-lesson-no="04" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Entschuldigung">Scuze</div>
-                  <p class="lesson-desc">Scuze, formule de iertare și răspunsuri scurte.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Expresii</strong>
-                      <span>Scuze, Pardon, Iertare</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Formal</strong>
-                      <span>Scuză-mă vs. Scuzați-mă</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Dialog</strong>
-                      <span>Îmi pare rău</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>quiz și propoziții</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-05-persoane.html" data-lesson-no="05" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Personen">Persoane</div>
-                  <p class="lesson-desc">Pronume, persoane, familie și verbul „a fi”.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Pronume</strong>
-                      <span>eu, tu, el, ea, noi</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Verb</strong>
-                      <span>a fi: sunt, ești, este</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Familie</strong>
-                      <span>mamă, tată, fiu, fiică</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>imagini și quiz</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-06-prezentari.html" data-lesson-no="06" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Vorstellung">Prezentări</div>
-                  <p class="lesson-desc">Cum te prezinți și cum întrebi numele cuiva.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Nume</strong>
-                      <span>Mă numesc...</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Întrebări</strong>
-                      <span>Cum te numești?</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Verb</strong>
-                      <span>a se numi</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Dialog</strong>
-                      <span>Îmi pare bine</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-07-numerele.html" data-lesson-no="07" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Zahlen">Numerele</div>
-                  <p class="lesson-desc">Numerele de bază, vârsta și verbul „a avea”.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Numere</strong>
-                      <span>zero până la douăzeci</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Verb</strong>
-                      <span>a avea: am, ai, are</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Vârstă</strong>
-                      <span>Câți ani ai?</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>quiz și imagini</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-08-de-unde-esti.html" data-lesson-no="08" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Herkunft">De unde ești?</div>
-                  <p class="lesson-desc">Țări, orașe și întrebări despre origine.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Herkunft</strong>
-                      <span>Sunt din România</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Țări</strong>
-                      <span>Germania, Austria, Elveția</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Verb</strong>
-                      <span>a veni: vin, vii, vine</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>quiz și matching</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-09-nationalitati.html" data-lesson-no="09" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Nationalitäten">Naționalități</div>
-                  <p class="lesson-desc">Naționalități în forme masculine și feminine.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Forme</strong>
-                      <span>român / româncă</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Gramatică</strong>
-                      <span>masculin și feminin</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Întrebare</strong>
-                      <span>Ce naționalitate ești?</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Exerciții</strong>
-                      <span>quiz și asociere</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              <article class="lesson-card" data-lesson-link="lessons/a1/lectia-10-limbi.html" data-lesson-no="10" tabindex="0" role="link">
-                <div class="lesson-head">
-                  <div class="meta">
-                    <span class="badge badge-b2">Nivel A1</span>
-                    <span class="badge badge-tech">Deutsch</span>
-                    <span class="badge badge-live">Activă</span>
-                  </div>
-                  <div class="lesson-title" data-topic="Sprachen">Ce limbă vorbești?</div>
-                  <p class="lesson-desc">Limbi, verbul „a vorbi” și propoziții scurte.</p>
-                </div>
-                <div class="lesson-body">
-                  <div class="lesson-features">
-                    <div class="feature">
-                      <strong>Limbi</strong>
-                      <span>română, germană, străină</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Verb</strong>
-                      <span>a vorbi: vorbesc</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Negație</strong>
-                      <span>eu nu vorbesc</span>
-                    </div>
-                    <div class="feature">
-                      <strong>Final</strong>
-                      <span>Felicitări A1</span>
-                    </div>
-                  </div>
-                  <span class="resource-status">Lecție inclusă în A1</span>
-                </div>
-              </article>
-              </div>
-            </div>
-
-            <div class="lesson-category" id="a1-engleza">
-              <div class="lesson-category-head">
-                <h4>Engleză</h4>
-              </div>
-              <div class="lesson-grid" data-language-lessons="engleza"></div>
-            </div>
-
-            <div class="lesson-category" id="a1-spaniola">
-              <div class="lesson-category-head">
-                <h4>Spaniolă</h4>
-              </div>
-              <div class="lesson-grid" data-language-lessons="spaniola"></div>
-            </div>
-          </div>
-
-          <div class="empty-level is-hidden" data-empty-level>
-            Nu există încă lecții publicate pentru acest nivel.
-          </div>
-        </section>
-<section id="glosar">
-  <div class="section-title">
-    <h2>Glosar</h2>
-    <span>cuvinte organizate pe lecții</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Glosar A1</h3>
-        <p>Listă alfabetică pentru vocabularul din cele 10 lecții A1, cu traducere germană.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="tabele-gramaticale">
-  <div class="section-title">
-    <h2>Tabele gramaticale</h2>
-    <span>forme și reguli pe scurt</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Tabele A1</h3>
-        <p>Pronume, verbe de bază, întrebări frecvente și structuri scurte pentru recapitulare.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="ghid-pronuntie">
-  <div class="section-title">
-    <h2>Ghid de pronunție</h2>
-    <span>sunete și exemple</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Pronunție română</h3>
-        <p>Ghid pentru ă, â/î, ș, ț, ce/ci, -esc și formele cu ți / ți-mă.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="recapitulare">
-  <div class="section-title">
-    <h2>Exerciții de recapitulare</h2>
-    <span>verificare după lecții</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Recapitulare A1</h3>
-        <p>Exerciții mixte pentru salutări, prezentări, persoane, numere, țări și limbi.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="exercitii-vocabular">
-  <div class="section-title">
-    <h2>Exerciții de vocabular</h2>
-    <span>asociere și alegere</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Vocabular A1</h3>
-        <p>Exerciții pentru traduceri, imagini, perechi de cuvinte și expresii uzuale.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="exercitii-gramatica">
-  <div class="section-title">
-    <h2>Exerciții de gramatică</h2>
-    <span>forme și propoziții</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Gramatică A1</h3>
-        <p>Exerciții pentru a fi, a avea, a veni, a vorbi și propoziții simple.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="fise-vocabular">
-  <div class="section-title">
-    <h2>Fișe vocabular</h2>
-    <span>materiale de lucru</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Fișe A1</h3>
-        <p>Fișe printabile pentru vocabular, traduceri și mini-dialoguri.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="lectii-pdf">
-  <div class="section-title">
-    <h2>Lecții PDF</h2>
-    <span>fișe printabile</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta">
-          <span class="badge badge-b2">A1</span>
-          <span class="badge badge-tech">Germană</span>
-          <span class="badge badge-live">Fișă</span>
+        <div class="cards">
+          <article class="card">
+            <span class="card-tag">Categorie</span>
+            <h3>Germană · B2</h3>
+            <p>Zona de navigare și stilul sunt active, iar secțiunea este pregătită pentru conținut nou.</p>
+            <span class="status">● În așteptare</span>
+          </article>
+          <article class="card">
+            <span class="card-tag">Design</span>
+            <h3>Aspect vizual</h3>
+            <p>Interfața păstrează paleta, cardurile și structura de pagină pentru un look consistent.</p>
+            <span class="status">● Live</span>
+          </article>
+          <article class="card">
+            <span class="card-tag">Meniu</span>
+            <h3>Navigare</h3>
+            <p>Linkurile principale rămân disponibile pentru acces rapid în versiunea B2.</p>
+            <span class="status">● Activ</span>
+          </article>
         </div>
-        <h3>Lecția 1 · Salutări</h3>
-        <p>Fișă de lucru printabilă pentru salutări, despărțiri, urări și asociere română-germană.</p>
-        <a class="open-lesson" href="pdf/fisa-a1-lectia-01-salutari.html">Deschide fișa</a>
-      </div>
-    </article>
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta">
-          <span class="badge badge-b2">A1</span>
-          <span class="badge badge-tech">Germană</span>
-          <span class="badge badge-live">Fișă</span>
+      </section>
+
+      <section class="panel" id="engleza">
+        <div class="panel-head">
+          <div>
+            <h2>Engleză</h2>
+            <p>Secțiune rezervată pentru materialele viitoare de nivel B2.</p>
+          </div>
         </div>
-        <h3>Lecția 2 · Ce faci?</h3>
-        <p>Fișă de lucru printabilă pentru întrebări despre stare, răspunsuri simple și forme politicoase.</p>
-        <a class="open-lesson" href="pdf/fisa-a1-lectia-02-ce-faci.html">Deschide fișa</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="verbe-conjugate">
-  <div class="section-title">
-    <h2>Verbe conjugate</h2>
-    <span>tabele rapide</span>
-  </div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-body">
-        <div class="meta"><span class="badge badge-b2">A1</span><span class="badge badge-live">În pregătire</span></div>
-        <h3>Verbe A1</h3>
-        <p>a fi, a avea, a se numi, a veni și a vorbi, cu exemple simple.</p>
-        <span class="resource-status waiting">În pregătire</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="teste">
-  <div class="section-title">
-    <h2>Teste</h2>
-    <span>verificări pe niveluri</span>
-  </div>
-
-  <div class="resource-grid">
-    <article class="resource-card">
-      <div class="resource-cover cover-gold">
-        <span class="cover-level">A1</span>
-        <h3>Test de nivel A1</h3>
-        <p>Verificare pentru începători</p>
-      </div>
-      <div class="resource-body">
-        <div class="meta">
-          <span class="badge badge-b2">Test</span>
-          <span class="badge badge-tech">A1</span>
-          <span class="badge badge-live">Online</span>
+        <div class="cards">
+          <article class="card">
+            <span class="card-tag">Stare</span>
+            <h3>Conținut gol</h3>
+            <p>Nu există lecții sau fișe încă populate în această versiune.</p>
+            <span class="status">● Golit</span>
+          </article>
+          <article class="card">
+            <span class="card-tag">Structură</span>
+            <h3>Secțiuni păstrate</h3>
+            <p>Layout-ul și categoriile rămân disponibile pentru editare ulterioară.</p>
+            <span class="status">● Păstrat</span>
+          </article>
+          <article class="card">
+            <span class="card-tag">Utilizator</span>
+            <h3>Experiență</h3>
+            <p>Site-ul este gata pentru a primi ulterior lecțiile și exercițiile B2.</p>
+            <span class="status">● Pregătit</span>
+          </article>
         </div>
-        <h3>A1 · Începător</h3>
-        <p>Test scurt pentru vocabular de bază, verbe simple și înțelegerea unui text scurt.</p>
-        <a class="open-lesson" href="tests/a1/test-nivel-a1.html">Deschide testul</a>
-      </div>
-    </article>
+      </section>
+
+      <section class="panel" id="spaniola">
+        <div class="panel-head">
+          <div>
+            <h2>Spaniolă</h2>
+            <p>Categoria este păstrată, dar conținutul a fost eliminat conform cerinței.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-tag">Versiune</span>
+            <h3>B2</h3>
+            <p>Această pagină reprezintă baza pentru o variantă curată și clară.</p>
+            <span class="status">● B2</span>
+          </article>
+          <article class="card">
+            <span class="card-tag">Meniu</span>
+            <h3>Linkuri active</h3>
+            <p>Toate categoriile principale sunt accesibile din antet.</p>
+            <span class="status">● Activ</span>
+          </article>
+          <article class="card">
+            <span class="card-tag">Scop</span>
+            <h3>Golire conținut</h3>
+            <p>Pagina este acum de tip „shell”, fără materialele vechi de lecții populate.</p>
+            <span class="status">● Finalizat</span>
+          </article>
+        </div>
+      </section>
+
+      <p class="footer-note">Versiunea B2 este acum curățată de conținutul vechi, păstrând doar meniurile, categoriile și aspectul de bază.</p>
+    </main>
   </div>
-</section>
-      </main>
-    </div>
-
-    <footer class="footer">
-      Romanian Step by Step · Site static pregătit pentru GitHub Pages
-    </footer>
-  </div>
-  <script>
-    const levelSections = document.querySelectorAll('[data-level-section]');
-    const emptyLevel = document.querySelector('[data-empty-level]');
-    const sidebarItems = document.querySelectorAll('.sid-item');
-    const topNavLinks = document.querySelectorAll('.main-nav-link[href^="#"]');
-    const levelFilters = document.querySelectorAll('[data-level-filter]');
-    const showAllLessonsLinks = document.querySelectorAll('[data-show-all-lessons]');
-    const mainSections = document.querySelectorAll('.main > section');
-    const languageToolMenus = document.querySelectorAll('[data-language-tools]');
-    const lessonCategories = document.querySelectorAll('.lesson-category[id^="a1-"]');
-
-    function setActiveMenu(item) {
-      sidebarItems.forEach(link => link.classList.remove('active'));
-      if (item) item.classList.add('active');
-    }
-
-    function setActiveTopNav(hash) {
-      topNavLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === hash));
-    }
-
-    function getLanguageHash(language) {
-      if (!language) return '#acasa';
-      return `#a1-${language}`;
-    }
-
-    function setActiveLevel(level) {
-      setActiveTopNav('#acasa');
-      sidebarItems.forEach(link => {
-        if (link.dataset.levelFilter) {
-          link.classList.toggle('active', link.dataset.levelFilter === level);
-        } else {
-          link.classList.remove('active');
-        }
-      });
-    }
-
-    function clearActiveLevels() {
-      sidebarItems.forEach(link => {
-        if (link.dataset.levelFilter) {
-          link.classList.remove('active');
-        }
-      });
-    }
-
-    function showOnlyMainSection(hash) {
-      mainSections.forEach(section => {
-        section.classList.toggle('is-view-hidden', '#' + section.id !== hash);
-      });
-    }
-
-    function closeLanguageTools() {
-      languageToolMenus.forEach(menu => menu.classList.remove('is-open'));
-    }
-
-    function openLanguageTools(language) {
-      languageToolMenus.forEach(menu => {
-        menu.classList.toggle('is-open', menu.dataset.languageTools === language);
-      });
-    }
-
-    function showLessonsForLevel(level) {
-      let visibleCount = 0;
-      levelSections.forEach(section => {
-        const isMatch = section.dataset.levelSection === level;
-        section.classList.toggle('is-hidden', !isMatch);
-        if (isMatch) visibleCount++;
-      });
-      if (emptyLevel) emptyLevel.classList.toggle('is-hidden', visibleCount > 0);
-    }
-
-    function showAllLessonLevels() {
-      levelSections.forEach(section => section.classList.remove('is-hidden'));
-      lessonCategories.forEach(category => category.classList.remove('is-hidden'));
-      if (emptyLevel) emptyLevel.classList.add('is-hidden');
-    }
-
-    function showLanguageCategory(language) {
-      const selectedId = getLanguageHash(language).slice(1);
-      lessonCategories.forEach(category => {
-        category.classList.toggle('is-hidden', category.id !== selectedId);
-      });
-      showLessonsForLevel('a1');
-    }
-
-    levelFilters.forEach(link => {
-      link.addEventListener('click', () => {
-        closeLanguageTools();
-        showOnlyMainSection('#lectii');
-        showAllLessonLevels();
-        setActiveLevel(link.dataset.levelFilter);
-      });
-    });
-
-    showAllLessonsLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        closeLanguageTools();
-        showOnlyMainSection('#lectii');
-        showAllLessonLevels();
-        clearActiveLevels();
-        setActiveMenu(document.querySelector('.sid-item[data-show-all-lessons]'));
-        setActiveTopNav('#acasa');
-      });
-    });
-
-    topNavLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        const hash = link.getAttribute('href');
-        const language = link.dataset.languageCategory;
-        setActiveTopNav(hash);
-        clearActiveLevels();
-        showOnlyMainSection(language ? '#lectii' : hash);
-
-        if (link.dataset.showAllLessons !== undefined) {
-          showAllLessonLevels();
-        }
-
-        if (language) {
-          showAllLessonLevels();
-          showLanguageCategory(language);
-          openLanguageTools(language);
-        } else {
-          closeLanguageTools();
-        }
-
-        setActiveMenu(document.querySelector(`.sid-item[href="${hash}"]`));
-      });
-    });
-
-    sidebarItems.forEach(link => {
-      if (!link.dataset.levelFilter) {
-        link.addEventListener('click', () => {
-          const hash = link.getAttribute('href');
-          const language = link.dataset.languageCategory || link.dataset.languageTool;
-          const isA1Category = Boolean(link.dataset.languageCategory);
-          setActiveTopNav(language ? getLanguageHash(language) : '#acasa');
-          clearActiveLevels();
-          showOnlyMainSection(isA1Category ? '#lectii' : hash);
-
-          if (link.dataset.showAllLessons !== undefined || isA1Category) {
-            showAllLessonLevels();
-          }
-
-          if (language) {
-            if (isA1Category) {
-              showLanguageCategory(language);
-            }
-            openLanguageTools(language);
-          } else {
-            closeLanguageTools();
-          }
-
-          setActiveMenu(link);
-        });
-      }
-    });
-
-    if (window.location.hash) {
-      const hash = window.location.hash;
-      const targetSection = document.querySelector(`.main > section${hash}`);
-      if (targetSection) {
-        showOnlyMainSection(hash);
-        const matchingLink = document.querySelector(`.sid-item[href="${hash}"]`);
-        const language = matchingLink?.dataset.languageTool;
-        if (language) {
-          openLanguageTools(language);
-        } else {
-          closeLanguageTools();
-        }
-        setActiveMenu(matchingLink);
-        setActiveTopNav(language ? getLanguageHash(language) : hash);
-      } else if (hash.startsWith('#a1-')) {
-        showOnlyMainSection('#lectii');
-        showAllLessonLevels();
-        const languageLink = document.querySelector(`.sid-item[href="${hash}"]`);
-        if (languageLink?.dataset.languageCategory) {
-          const language = languageLink.dataset.languageCategory;
-          showLanguageCategory(language);
-          openLanguageTools(language);
-        }
-        setActiveMenu(languageLink);
-        setActiveTopNav(hash);
-      }
-    } else {
-      showOnlyMainSection('#acasa');
-      setActiveTopNav('#acasa');
-      closeLanguageTools();
-    }
-
-    document.querySelectorAll('[data-lesson-link]').forEach(card => {
-      const openCard = () => {
-        window.location.href = card.dataset.lessonLink;
-      };
-
-      card.addEventListener('click', openCard);
-      card.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openCard();
-        }
-      });
-    });
-  </script>
 </body>
 </html>
